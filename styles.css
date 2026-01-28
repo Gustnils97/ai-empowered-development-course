@@ -177,3 +177,17 @@ footer {
 .todo-delete:active {
     background-color: #b91c1c;
 }
+
+/* Keyboard focus styling */
+.todo-item.keyboard-focused {
+    border: 2px solid var(--color-primary);
+    background-color: #f0f4ff;
+    padding: calc(1rem - 1px);
+}
+
+.keyboard-hints {
+    font-size: 0.75rem;
+    color: #9ca3af;
+    margin-bottom: 1.5rem;
+    margin-top: 0.5rem;
+}
