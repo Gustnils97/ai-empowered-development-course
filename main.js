@@ -1,4 +1,4 @@
-import { format, formatRelative, isBefore, isToday, isTomorrow, parseISO } from 'date-fns';
+import { format, isBefore, isToday, isTomorrow, parseISO } from 'date-fns';
 
 // Todos array (Feature 1)
 let todos = [];
@@ -6,6 +6,9 @@ let nextId = 1;
 
 // Current filter (Feature 2)
 let currentFilter = 'all';
+
+// Priority filter
+let currentPriorityFilter = 'all';
 
 // Sorting state
 let sortByDueDate = false;
@@ -18,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
 function init() {
     // Load todos from localStorage on startup
     loadTodos();
-    
+
     // Wire up add button
     const addBtn = document.getElementById('addBtn');
     const todoInput = document.getElementById('todoInput');
@@ -32,6 +35,12 @@ function init() {
     const filterButtons = document.querySelectorAll('.filter-btn');
     filterButtons.forEach(btn => {
         btn.addEventListener('click', () => setFilter(btn.dataset.filter));
+    });
+
+    // Wire up priority filter buttons
+    const priorityButtons = document.querySelectorAll('.priority-filter-btn');
+    priorityButtons.forEach(btn => {
+        btn.addEventListener('click', () => setPriorityFilter(btn.dataset.priority));
     });
 
     // Wire up sort by due date button
@@ -62,11 +71,11 @@ function saveTodos() {
 function loadTodos() {
     const savedTodos = localStorage.getItem('todos');
     const savedNextId = localStorage.getItem('nextId');
-    
+
     if (savedTodos) {
         todos = JSON.parse(savedTodos);
     }
-    
+
     if (savedNextId) {
         nextId = parseInt(savedNextId, 10);
     }
@@ -75,6 +84,7 @@ function loadTodos() {
 function addTodo() {
     const input = document.getElementById('todoInput');
     const dueDateInput = document.getElementById('dueDate');
+    const prioritySelect = document.getElementById('prioritySelect');
     const text = input.value.trim();
 
     if (text === '') return;
@@ -84,12 +94,14 @@ function addTodo() {
         id: newId,
         text: text,
         completed: false,
-        dueDate: dueDateInput.value || null
+        dueDate: dueDateInput.value || null,
+        priority: prioritySelect.value
     });
 
     newlyAddedId = newId;
     input.value = '';
     dueDateInput.value = '';
+    prioritySelect.value = 'medium';
     renderTodos();
     saveTodos();
 }
@@ -139,12 +151,16 @@ function renderTodos() {
         if (todo.id === newlyAddedId) li.classList.add('todo-item-new');
 
         const dueDateHtml = todo.dueDate ? `<span class="due-date">${formatDueDate(todo.dueDate)}</span>` : '';
+        const priorityBadgeHtml = `<span class="priority-badge ${todo.priority || 'medium'}">${(todo.priority || 'medium').toUpperCase()}</span>`;
 
         li.innerHTML = `
             <input type="checkbox" class="todo-checkbox" ${todo.completed ? 'checked' : ''}>
             <div class="todo-content">
                 <span class="todo-text">${escapeHtml(todo.text)}</span>
-                ${dueDateHtml}
+                <div class="todo-meta">
+                    ${priorityBadgeHtml}
+                    ${dueDateHtml}
+                </div>
             </div>
             <button class="todo-delete">Delete</button>
         `;
@@ -158,14 +174,23 @@ function renderTodos() {
     newlyAddedId = null;
 }
 
-// Feature 2: Filter todos based on current filter
+// Feature 2: Filter todos based on current filter and priority filter
 function getFilteredTodos() {
+    let filtered = todos;
+
+    // Apply status filter
     if (currentFilter === 'active') {
-        return todos.filter(t => !t.completed);
+        filtered = filtered.filter(t => !t.completed);
     } else if (currentFilter === 'completed') {
-        return todos.filter(t => t.completed);
+        filtered = filtered.filter(t => t.completed);
     }
-    return todos; // 'all'
+
+    // Apply priority filter
+    if (currentPriorityFilter !== 'all') {
+        filtered = filtered.filter(t => (t.priority || 'medium') === currentPriorityFilter);
+    }
+
+    return filtered;
 }
 
 // Feature 2: Set filter and update UI
@@ -177,6 +202,22 @@ function setFilter(filter) {
     filterButtons.forEach(btn => {
         btn.classList.remove('active');
         if (btn.dataset.filter === filter) {
+            btn.classList.add('active');
+        }
+    });
+
+    renderTodos();
+}
+
+// Feature 3: Set priority filter and update UI
+function setPriorityFilter(priority) {
+    currentPriorityFilter = priority;
+
+    // Update button styling
+    const priorityButtons = document.querySelectorAll('.priority-filter-btn');
+    priorityButtons.forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.priority === priority) {
             btn.classList.add('active');
         }
     });
