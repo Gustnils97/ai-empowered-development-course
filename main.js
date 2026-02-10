@@ -1,4 +1,4 @@
-import { VibeKanbanWebCompanion } from 'vibe-kanban-web-companion';
+import { format, formatRelative, isBefore, isToday, isTomorrow, parseISO } from 'date-fns';
 
 // Todos array (Feature 1)
 let todos = [];
@@ -7,12 +7,17 @@ let nextId = 1;
 // Current filter (Feature 2)
 let currentFilter = 'all';
 
+// Sorting state
+let sortByDueDate = false;
+
 document.addEventListener('DOMContentLoaded', () => {
     init();
-    initVibeKanban();
 });
 
 function init() {
+    // Load todos from localStorage on startup
+    loadTodos();
+    
     // Wire up add button
     const addBtn = document.getElementById('addBtn');
     const todoInput = document.getElementById('todoInput');
@@ -28,17 +33,38 @@ function init() {
         btn.addEventListener('click', () => setFilter(btn.dataset.filter));
     });
 
+    // Wire up sort by due date button
+    const sortButton = document.getElementById('sortByDueDate');
+    sortButton.addEventListener('click', toggleSortByDueDate);
+
     renderTodos();
 }
 
-function initVibeKanban() {
-    const companion = new VibeKanbanWebCompanion();
-    companion.render(document.body);
+// Feature 1: Add, toggle, delete todos
+
+// Persistence: Save todos to localStorage
+function saveTodos() {
+    localStorage.setItem('todos', JSON.stringify(todos));
+    localStorage.setItem('nextId', nextId.toString());
 }
 
-// Feature 1: Add, toggle, delete todos
+// Persistence: Load todos from localStorage on startup
+function loadTodos() {
+    const savedTodos = localStorage.getItem('todos');
+    const savedNextId = localStorage.getItem('nextId');
+    
+    if (savedTodos) {
+        todos = JSON.parse(savedTodos);
+    }
+    
+    if (savedNextId) {
+        nextId = parseInt(savedNextId, 10);
+    }
+}
+
 function addTodo() {
     const input = document.getElementById('todoInput');
+    const dueDateInput = document.getElementById('dueDate');
     const text = input.value.trim();
 
     if (text === '') return;
@@ -46,11 +72,14 @@ function addTodo() {
     todos.push({
         id: nextId++,
         text: text,
-        completed: false
+        completed: false,
+        dueDate: dueDateInput.value || null
     });
 
     input.value = '';
+    dueDateInput.value = '';
     renderTodos();
+    saveTodos();
 }
 
 function toggleTodo(id) {
@@ -58,29 +87,41 @@ function toggleTodo(id) {
     if (todo) {
         todo.completed = !todo.completed;
         renderTodos();
+        saveTodos();
     }
 }
 
 function deleteTodo(id) {
     todos = todos.filter(t => t.id !== id);
     renderTodos();
+    saveTodos();
 }
 
 // Feature 1: Render todos
 function renderTodos() {
     const todoList = document.getElementById('todoList');
-    const filteredTodos = getFilteredTodos();
+    let displayTodos = getFilteredTodos();
+
+    // Apply sorting if enabled
+    if (sortByDueDate) {
+        displayTodos = sortTodosByDueDate(displayTodos);
+    }
 
     todoList.innerHTML = '';
 
-    filteredTodos.forEach(todo => {
+    displayTodos.forEach(todo => {
         const li = document.createElement('li');
         li.className = 'todo-item';
         if (todo.completed) li.classList.add('completed');
 
+        const dueDateHtml = todo.dueDate ? `<span class="due-date">${formatDueDate(todo.dueDate)}</span>` : '';
+
         li.innerHTML = `
             <input type="checkbox" class="todo-checkbox" ${todo.completed ? 'checked' : ''}>
-            <span class="todo-text">${escapeHtml(todo.text)}</span>
+            <div class="todo-content">
+                <span class="todo-text">${escapeHtml(todo.text)}</span>
+                ${dueDateHtml}
+            </div>
             <button class="todo-delete">Delete</button>
         `;
 
@@ -114,6 +155,51 @@ function setFilter(filter) {
         }
     });
 
+    renderTodos();
+}
+
+// Helper: Format due date for display
+function formatDueDate(dateString) {
+    const date = parseISO(dateString);
+    const now = new Date();
+
+    // Display relative format for today/tomorrow
+    if (isToday(date)) {
+        return `Today at ${format(date, 'HH:mm')}`;
+    }
+    if (isTomorrow(date)) {
+        return `Tomorrow at ${format(date, 'HH:mm')}`;
+    }
+
+    // Check if due date is in the past
+    if (isBefore(date, now)) {
+        return `Overdue: ${format(date, 'MMM d, yyyy')}`;
+    }
+
+    // Default format for future dates
+    return format(date, 'MMM d, yyyy');
+}
+
+// Helper: Sort todos by due date (upcoming first, no due date last)
+function sortTodosByDueDate(todosToSort) {
+    return [...todosToSort].sort((a, b) => {
+        // Todos with no due date go to the end
+        if (!a.dueDate && !b.dueDate) return 0;
+        if (!a.dueDate) return 1;
+        if (!b.dueDate) return -1;
+
+        // Compare dates
+        const dateA = parseISO(a.dueDate);
+        const dateB = parseISO(b.dueDate);
+        return dateA.getTime() - dateB.getTime();
+    });
+}
+
+// Helper: Toggle sort by due date
+function toggleSortByDueDate() {
+    sortByDueDate = !sortByDueDate;
+    const sortButton = document.getElementById('sortByDueDate');
+    sortButton.classList.toggle('active', sortByDueDate);
     renderTodos();
 }
 
