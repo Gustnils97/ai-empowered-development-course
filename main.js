@@ -38,6 +38,15 @@ function init() {
     const sortButton = document.getElementById('sortByDueDate');
     sortButton.addEventListener('click', toggleSortByDueDate);
 
+    // Wire up hamburger menu toggle
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const navMenu = document.getElementById('navMenu');
+    hamburgerBtn.addEventListener('click', () => {
+        const isOpen = hamburgerBtn.classList.toggle('open');
+        navMenu.classList.toggle('open');
+        hamburgerBtn.setAttribute('aria-expanded', isOpen);
+    });
+
     renderTodos();
 }
 
