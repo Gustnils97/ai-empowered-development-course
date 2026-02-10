@@ -258,3 +258,25 @@ h1 {
 .todo-item.completed .due-date {
     color: #94a3b8;
 }
+
+/* Pop-in bounce animation for newly added todos */
+@keyframes todoBounceIn {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.08);
+    }
+    70% {
+        transform: scale(0.95);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.todo-item-new {
+    animation: todoBounceIn 0.4s ease-out;
+}

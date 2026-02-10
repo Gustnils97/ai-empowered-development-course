@@ -9,6 +9,7 @@ let currentFilter = 'all';
 
 // Sorting state
 let sortByDueDate = false;
+let newlyAddedId = null;
 
 document.addEventListener('DOMContentLoaded', () => {
     init();
@@ -69,13 +70,15 @@ function addTodo() {
 
     if (text === '') return;
 
+    const newId = nextId++;
     todos.push({
-        id: nextId++,
+        id: newId,
         text: text,
         completed: false,
         dueDate: dueDateInput.value || null
     });
 
+    newlyAddedId = newId;
     input.value = '';
     dueDateInput.value = '';
     renderTodos();
@@ -113,6 +116,7 @@ function renderTodos() {
         const li = document.createElement('li');
         li.className = 'todo-item';
         if (todo.completed) li.classList.add('completed');
+        if (todo.id === newlyAddedId) li.classList.add('todo-item-new');
 
         const dueDateHtml = todo.dueDate ? `<span class="due-date">${formatDueDate(todo.dueDate)}</span>` : '';
 
@@ -130,6 +134,8 @@ function renderTodos() {
 
         todoList.appendChild(li);
     });
+
+    newlyAddedId = null;
 }
 
 // Feature 2: Filter todos based on current filter
