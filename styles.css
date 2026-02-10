@@ -258,3 +258,48 @@ h1 {
 .todo-item.completed .due-date {
     color: #94a3b8;
 }
+
+/* Delete animation: shake + spin + fade out */
+@keyframes shake-spin-out {
+    0% {
+        transform: rotate(0deg) scale(1);
+        opacity: 1;
+    }
+    10% {
+        transform: rotate(3deg) scale(1);
+    }
+    20% {
+        transform: rotate(-3deg) scale(1);
+    }
+    30% {
+        transform: rotate(5deg) scale(1.02);
+    }
+    40% {
+        transform: rotate(-5deg) scale(1.02);
+    }
+    50% {
+        transform: rotate(8deg) scale(0.98);
+        opacity: 0.8;
+    }
+    60% {
+        transform: rotate(-8deg) scale(0.95);
+        opacity: 0.6;
+    }
+    70% {
+        transform: rotate(180deg) scale(0.8);
+        opacity: 0.4;
+    }
+    85% {
+        transform: rotate(360deg) scale(0.5);
+        opacity: 0.2;
+    }
+    100% {
+        transform: rotate(720deg) scale(0);
+        opacity: 0;
+    }
+}
+
+.todo-item.deleting {
+    animation: shake-spin-out 0.8s ease-in forwards;
+    pointer-events: none;
+}
