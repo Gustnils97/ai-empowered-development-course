@@ -5,9 +5,9 @@
 }
 
 :root {
-    --color-primary: #3b82f6;
-    --color-background: #ffffff;
-    --color-text: #1f2937;
+    --color-primary: #0ea5e9;
+    --color-background: #0c4a6e;
+    --color-text: #e0f2fe;
     --spacing: 1rem;
 }
 
@@ -23,7 +23,8 @@ body {
 
 header {
     padding: var(--spacing);
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid #075985;
+    background-color: #075985;
 }
 
 main {
@@ -33,15 +34,20 @@ main {
 
 footer {
     padding: var(--spacing);
-    border-top: 1px solid #e5e7eb;
+    border-top: 1px solid #075985;
+    background-color: #075985;
     text-align: center;
     font-size: 0.875rem;
-    color: #6b7280;
+    color: #7dd3fc;
 }
 
 .container {
     max-width: 600px;
     margin: 0 auto;
+}
+
+h1 {
+    color: var(--color-text);
 }
 
 /* Input section (Feature 1) */
@@ -54,15 +60,21 @@ footer {
 .input-section input {
     flex: 1;
     padding: 0.75rem;
-    border: 1px solid #d1d5db;
+    border: 1px solid #0369a1;
     border-radius: 0.375rem;
     font-size: 1rem;
+    background-color: #0369a1;
+    color: #e0f2fe;
+}
+
+.input-section input::placeholder {
+    color: #7dd3fc;
 }
 
 .input-section input:focus {
     outline: none;
     border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.3);
 }
 
 .input-section button {
@@ -78,11 +90,11 @@ footer {
 }
 
 .input-section button:hover {
-    background-color: #2563eb;
+    background-color: #0284c7;
 }
 
 .input-section button:active {
-    background-color: #1d4ed8;
+    background-color: #0369a1;
 }
 
 /* Filter buttons (Feature 2) */
@@ -95,9 +107,9 @@ footer {
 
 .filter-btn {
     padding: 0.5rem 1rem;
-    background-color: #f3f4f6;
+    background-color: #075985;
     color: var(--color-text);
-    border: 1px solid #e5e7eb;
+    border: 1px solid #0369a1;
     border-radius: 0.375rem;
     font-weight: 500;
     cursor: pointer;
@@ -105,7 +117,7 @@ footer {
 }
 
 .filter-btn:hover {
-    background-color: #e5e7eb;
+    background-color: #0369a1;
 }
 
 .filter-btn.active {
@@ -124,15 +136,15 @@ footer {
     align-items: center;
     gap: 0.75rem;
     padding: 1rem;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #0369a1;
     border-radius: 0.375rem;
     margin-bottom: 0.5rem;
-    background-color: #f9fafb;
+    background-color: #075985;
     transition: background-color 0.2s;
 }
 
 .todo-item:hover {
-    background-color: #f3f4f6;
+    background-color: #0369a1;
 }
 
 .todo-item.completed {
@@ -141,7 +153,7 @@ footer {
 
 .todo-item.completed .todo-text {
     text-decoration: line-through;
-    color: #9ca3af;
+    color: #7dd3fc;
 }
 
 .todo-checkbox {
@@ -160,7 +172,7 @@ footer {
 .todo-delete {
     flex-shrink: 0;
     padding: 0.5rem 0.75rem;
-    background-color: #ef4444;
+    background-color: #dc2626;
     color: white;
     border: none;
     border-radius: 0.375rem;
@@ -171,9 +183,9 @@ footer {
 }
 
 .todo-delete:hover {
-    background-color: #dc2626;
+    background-color: #b91c1c;
 }
 
 .todo-delete:active {
-    background-color: #b91c1c;
+    background-color: #991b1b;
 }
