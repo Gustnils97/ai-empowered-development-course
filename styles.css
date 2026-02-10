@@ -5,10 +5,63 @@
 }
 
 :root {
+    --spacing: 1rem;
+
+    /* Theme variables - will be overridden by data-theme attribute */
     --color-primary: #0ea5e9;
+    --color-secondary: #0369a1;
     --color-background: #0c4a6e;
     --color-text: #e0f2fe;
-    --spacing: 1rem;
+    --color-accent: #7dd3fc;
+    --color-danger: #dc2626;
+    --glass-blur: 10px;
+    --glass-opacity: 0.95;
+    --glass-border-opacity: 0.2;
+}
+
+/* Ocean Blue Theme (default) */
+[data-theme="ocean"],
+:root {
+    --color-primary: #0ea5e9;
+    --color-secondary: #0369a1;
+    --color-background: #0c4a6e;
+    --color-text: #e0f2fe;
+    --color-accent: #7dd3fc;
+    --color-danger: #dc2626;
+    --header-bg: #075985;
+}
+
+/* Forest Green Theme */
+[data-theme="forest"] {
+    --color-primary: #10b981;
+    --color-secondary: #059669;
+    --color-background: #064e3b;
+    --color-text: #d1fae5;
+    --color-accent: #6ee7b7;
+    --color-danger: #dc2626;
+    --header-bg: #047857;
+}
+
+/* Sunset Purple Theme */
+[data-theme="sunset"] {
+    --color-primary: #c084fc;
+    --color-secondary: #a855f7;
+    --color-background: #4c1d95;
+    --color-text: #f3e8ff;
+    --color-accent: #ddd6fe;
+    --color-danger: #dc2626;
+    --header-bg: #6d28d9;
+}
+
+/* Midnight Dark Theme */
+[data-theme="midnight"] {
+    --color-primary: #60a5fa;
+    --color-secondary: #3b82f6;
+    --color-background: #111827;
+    --color-text: #f3f4f6;
+    --color-accent: #d1d5db;
+    --color-danger: #ef4444;
+    --header-bg: #1f2937;
 }
 
 body {
@@ -23,14 +76,97 @@ body {
 
 header {
     padding: var(--spacing);
-    border-bottom: 1px solid #075985;
-    background-color: #075985;
+    border-bottom: 1px solid var(--header-bg);
+    background-color: var(--header-bg);
 }
 
 .header-content {
     display: flex;
     align-items: center;
     justify-content: space-between;
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Theme switcher */
+.theme-switcher {
+    position: relative;
+}
+
+.theme-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 0.375rem;
+    font-size: 1.25rem;
+    transition: background-color 0.2s;
+}
+
+.theme-btn:hover {
+    background-color: var(--color-secondary);
+}
+
+.theme-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: var(--header-bg);
+    border: 1px solid var(--color-secondary);
+    border-radius: 0.375rem;
+    margin-top: 0.5rem;
+    min-width: 180px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
+    z-index: 1000;
+}
+
+.theme-menu.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.theme-option {
+    display: block;
+    width: 100%;
+    padding: 0.75rem;
+    background: none;
+    border: none;
+    color: var(--color-text);
+    text-align: left;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: background-color 0.2s;
+}
+
+.theme-option:hover {
+    background-color: var(--color-secondary);
+}
+
+.theme-option:first-child {
+    border-radius: 0.375rem 0.375rem 0 0;
+}
+
+.theme-option:last-child {
+    border-radius: 0 0 0.375rem 0.375rem;
+}
+
+.theme-option.active {
+    background-color: var(--color-primary);
+    font-weight: 600;
 }
 
 /* Hamburger button */
@@ -50,7 +186,7 @@ header {
 }
 
 .hamburger:hover {
-    background-color: #0369a1;
+    background-color: var(--color-secondary);
 }
 
 .hamburger-line {
@@ -104,7 +240,7 @@ header {
 }
 
 .nav-link:hover {
-    background-color: #0369a1;
+    background-color: var(--color-secondary);
 }
 
 .nav-link.active {
@@ -119,11 +255,11 @@ main {
 
 footer {
     padding: var(--spacing);
-    border-top: 1px solid #075985;
-    background-color: #075985;
+    border-top: 1px solid var(--header-bg);
+    background-color: var(--header-bg);
     text-align: center;
     font-size: 0.875rem;
-    color: #7dd3fc;
+    color: var(--color-accent);
 }
 
 .container {
@@ -146,17 +282,17 @@ h1 {
 .priority-select {
     flex: 1;
     padding: 0.75rem;
-    border: 1px solid rgba(3, 105, 161, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 0.375rem;
     font-size: 1rem;
-    background-color: rgba(3, 105, 161, 0.25);
-    color: #e0f2fe;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--color-text);
     backdrop-filter: blur(10px);
     transition: all 0.3s ease;
 }
 
 .input-section input::placeholder {
-    color: #7dd3fc;
+    color: var(--color-accent);
 }
 
 .priority-select {
@@ -167,7 +303,7 @@ h1 {
 .input-section input:focus {
     outline: none;
     border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.3);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
 }
 
 .input-section button {
@@ -206,9 +342,15 @@ h1 {
 
 .filter-btn {
     padding: 0.5rem 1rem;
+<<<<<<< HEAD
     background-color: rgba(3, 105, 161, 0.2);
     color: var(--color-text);
     border: 1px solid rgba(3, 105, 161, 0.4);
+=======
+    background-color: var(--header-bg);
+    color: var(--color-text);
+    border: 1px solid var(--color-secondary);
+>>>>>>> vk/138e-1-create-interac
     border-radius: 0.375rem;
     font-weight: 500;
     cursor: pointer;
@@ -217,9 +359,13 @@ h1 {
 }
 
 .filter-btn:hover {
+<<<<<<< HEAD
     background-color: rgba(3, 105, 161, 0.35);
     border-color: rgba(3, 105, 161, 0.6);
     transform: translateY(-1px);
+=======
+    background-color: var(--color-secondary);
+>>>>>>> vk/138e-1-create-interac
 }
 
 .filter-btn.active {
@@ -239,6 +385,7 @@ h1 {
     align-items: center;
     gap: 0.75rem;
     padding: 1rem;
+<<<<<<< HEAD
     border: 1px solid rgba(3, 105, 161, 0.4);
     border-radius: 0.375rem;
     margin-bottom: 0.5rem;
@@ -253,6 +400,17 @@ h1 {
     border-color: rgba(3, 105, 161, 0.6);
     transform: translateY(-2px);
     box-shadow: 0 8px 20px rgba(14, 165, 233, 0.15);
+=======
+    border: 1px solid var(--color-secondary);
+    border-radius: 0.375rem;
+    margin-bottom: 0.5rem;
+    background-color: var(--header-bg);
+    transition: background-color 0.2s;
+}
+
+.todo-item:hover {
+    background-color: var(--color-secondary);
+>>>>>>> vk/138e-1-create-interac
 }
 
 .todo-item.completed {
@@ -261,7 +419,7 @@ h1 {
 
 .todo-item.completed .todo-text {
     text-decoration: line-through;
-    color: #7dd3fc;
+    color: var(--color-accent);
 }
 
 .todo-checkbox {
@@ -280,7 +438,7 @@ h1 {
 .todo-delete {
     flex-shrink: 0;
     padding: 0.5rem 0.75rem;
-    background-color: #dc2626;
+    background-color: var(--color-danger);
     color: white;
     border: none;
     border-radius: 0.375rem;
@@ -302,11 +460,19 @@ h1 {
 .due-date-input {
     flex-shrink: 0;
     padding: 0.75rem;
+<<<<<<< HEAD
     border: 1px solid rgba(3, 105, 161, 0.5);
     border-radius: 0.375rem;
     font-size: 1rem;
     background-color: rgba(3, 105, 161, 0.25);
     color: #e0f2fe;
+=======
+    border: 1px solid var(--color-secondary);
+    border-radius: 0.375rem;
+    font-size: 1rem;
+    background-color: var(--color-secondary);
+    color: var(--color-text);
+>>>>>>> vk/138e-1-create-interac
     width: 200px;
     backdrop-filter: blur(10px);
     transition: all 0.3s ease;
@@ -315,15 +481,21 @@ h1 {
 .due-date-input:focus {
     outline: none;
     border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.3);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
 }
 
 /* Sort button */
 .sort-btn {
     padding: 0.5rem 1rem;
+<<<<<<< HEAD
     background-color: rgba(3, 105, 161, 0.2);
     color: var(--color-text);
     border: 1px solid rgba(3, 105, 161, 0.4);
+=======
+    background-color: var(--header-bg);
+    color: var(--color-text);
+    border: 1px solid var(--color-secondary);
+>>>>>>> vk/138e-1-create-interac
     border-radius: 0.375rem;
     font-weight: 500;
     cursor: pointer;
@@ -333,9 +505,13 @@ h1 {
 }
 
 .sort-btn:hover {
+<<<<<<< HEAD
     background-color: rgba(3, 105, 161, 0.35);
     border-color: rgba(3, 105, 161, 0.6);
     transform: translateY(-1px);
+=======
+    background-color: var(--color-secondary);
+>>>>>>> vk/138e-1-create-interac
 }
 
 .sort-btn.active {
@@ -365,16 +541,16 @@ h1 {
 /* Due date badge */
 .due-date {
     font-size: 0.75rem;
-    color: #7dd3fc;
+    color: var(--color-accent);
     font-weight: 500;
     padding: 0.25rem 0.5rem;
     border-radius: 0.25rem;
-    background-color: rgba(14, 165, 233, 0.2);
+    background-color: rgba(255, 255, 255, 0.1);
     width: fit-content;
 }
 
 .todo-item:hover .due-date {
-    background-color: rgba(14, 165, 233, 0.3);
+    background-color: rgba(255, 255, 255, 0.15);
 }
 
 .todo-item.completed .due-date {

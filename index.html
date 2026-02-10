@@ -10,11 +10,22 @@
     <header>
         <div class="header-content">
             <h1>My App</h1>
-            <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false">
-                <span class="hamburger-line"></span>
-                <span class="hamburger-line"></span>
-                <span class="hamburger-line"></span>
-            </button>
+            <div class="header-controls">
+                <div class="theme-switcher">
+                    <button class="theme-btn" id="themeBtn" aria-label="Toggle theme" title="Change theme">🎨</button>
+                    <div class="theme-menu" id="themeMenu">
+                        <button class="theme-option" data-theme="ocean">🌊 Ocean Blue</button>
+                        <button class="theme-option" data-theme="forest">🌲 Forest Green</button>
+                        <button class="theme-option" data-theme="sunset">🌅 Sunset Purple</button>
+                        <button class="theme-option" data-theme="midnight">🌙 Midnight Dark</button>
+                    </div>
+                </div>
+                <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+            </div>
         </div>
         <nav class="nav-menu" id="navMenu">
             <ul class="nav-list">
