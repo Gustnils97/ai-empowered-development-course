@@ -11,6 +11,10 @@ let currentFilter = 'all';
 let sortByDueDate = false;
 let newlyAddedId = null;
 
+// Theme state
+const THEMES = ['ocean', 'forest', 'sunset', 'midnight'];
+const DEFAULT_THEME = 'ocean';
+
 document.addEventListener('DOMContentLoaded', () => {
     init();
 });
@@ -18,7 +22,10 @@ document.addEventListener('DOMContentLoaded', () => {
 function init() {
     // Load todos from localStorage on startup
     loadTodos();
-    
+
+    // Initialize theme
+    initTheme();
+
     // Wire up add button
     const addBtn = document.getElementById('addBtn');
     const todoInput = document.getElementById('todoInput');
@@ -45,6 +52,23 @@ function init() {
         const isOpen = hamburgerBtn.classList.toggle('open');
         navMenu.classList.toggle('open');
         hamburgerBtn.setAttribute('aria-expanded', isOpen);
+    });
+
+    // Wire up theme switcher
+    const themeBtn = document.getElementById('themeBtn');
+    const themeMenu = document.getElementById('themeMenu');
+    themeBtn.addEventListener('click', () => toggleThemeMenu());
+
+    const themeOptions = document.querySelectorAll('.theme-option');
+    themeOptions.forEach(option => {
+        option.addEventListener('click', () => setTheme(option.dataset.theme));
+    });
+
+    // Close theme menu when clicking outside
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.theme-switcher')) {
+            themeMenu.classList.remove('open');
+        }
     });
 
     renderTodos();
@@ -234,4 +258,37 @@ function escapeHtml(text) {
     const div = document.createElement('div');
     div.textContent = text;
     return div.innerHTML;
+}
+
+// Theme management functions
+function initTheme() {
+    const savedTheme = localStorage.getItem('theme') || DEFAULT_THEME;
+    setTheme(savedTheme);
+}
+
+function setTheme(theme) {
+    if (!THEMES.includes(theme)) {
+        theme = DEFAULT_THEME;
+    }
+
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+
+    // Update theme menu to show selected theme
+    const themeOptions = document.querySelectorAll('.theme-option');
+    themeOptions.forEach(option => {
+        option.classList.remove('active');
+        if (option.dataset.theme === theme) {
+            option.classList.add('active');
+        }
+    });
+
+    // Close theme menu after selection
+    const themeMenu = document.getElementById('themeMenu');
+    themeMenu.classList.remove('open');
+}
+
+function toggleThemeMenu() {
+    const themeMenu = document.getElementById('themeMenu');
+    themeMenu.classList.toggle('open');
 }
