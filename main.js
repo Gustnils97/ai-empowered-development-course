@@ -103,10 +103,21 @@ function toggleTodo(id) {
     }
 }
 
-function deleteTodo(id) {
-    todos = todos.filter(t => t.id !== id);
-    renderTodos();
-    saveTodos();
+function deleteTodo(id, event) {
+    const li = event ? event.target.closest('.todo-item') : null;
+
+    if (li) {
+        li.classList.add('deleting');
+        li.addEventListener('animationend', () => {
+            todos = todos.filter(t => t.id !== id);
+            renderTodos();
+            saveTodos();
+        });
+    } else {
+        todos = todos.filter(t => t.id !== id);
+        renderTodos();
+        saveTodos();
+    }
 }
 
 // Feature 1: Render todos
@@ -139,7 +150,7 @@ function renderTodos() {
         `;
 
         li.querySelector('.todo-checkbox').addEventListener('change', () => toggleTodo(todo.id));
-        li.querySelector('.todo-delete').addEventListener('click', () => deleteTodo(todo.id));
+        li.querySelector('.todo-delete').addEventListener('click', (e) => deleteTodo(todo.id, e));
 
         todoList.appendChild(li);
     });
