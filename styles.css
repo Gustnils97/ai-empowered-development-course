@@ -145,11 +145,13 @@ h1 {
 .input-section input {
     flex: 1;
     padding: 0.75rem;
-    border: 1px solid #0369a1;
+    border: 1px solid rgba(3, 105, 161, 0.5);
     border-radius: 0.375rem;
     font-size: 1rem;
-    background-color: #0369a1;
+    background-color: rgba(3, 105, 161, 0.25);
     color: #e0f2fe;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
 }
 
 .input-section input::placeholder {
@@ -171,15 +173,21 @@ h1 {
     cursor: pointer;
     font-size: 1rem;
     font-weight: 500;
-    transition: background-color 0.2s;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 16px rgba(14, 165, 233, 0.3);
+    backdrop-filter: blur(4px);
 }
 
 .input-section button:hover {
     background-color: #0284c7;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(14, 165, 233, 0.4);
 }
 
 .input-section button:active {
     background-color: #0369a1;
+    transform: translateY(0px);
+    box-shadow: 0 4px 8px rgba(14, 165, 233, 0.2);
 }
 
 /* Filter buttons (Feature 2) */
@@ -192,23 +200,27 @@ h1 {
 
 .filter-btn {
     padding: 0.5rem 1rem;
-    background-color: #075985;
+    background-color: rgba(3, 105, 161, 0.2);
     color: var(--color-text);
-    border: 1px solid #0369a1;
+    border: 1px solid rgba(3, 105, 161, 0.4);
     border-radius: 0.375rem;
     font-weight: 500;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(6px);
 }
 
 .filter-btn:hover {
-    background-color: #0369a1;
+    background-color: rgba(3, 105, 161, 0.35);
+    border-color: rgba(3, 105, 161, 0.6);
+    transform: translateY(-1px);
 }
 
 .filter-btn.active {
     background-color: var(--color-primary);
     color: white;
     border-color: var(--color-primary);
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
 }
 
 /* Todo list (Feature 1) */
@@ -221,15 +233,20 @@ h1 {
     align-items: center;
     gap: 0.75rem;
     padding: 1rem;
-    border: 1px solid #0369a1;
+    border: 1px solid rgba(3, 105, 161, 0.4);
     border-radius: 0.375rem;
     margin-bottom: 0.5rem;
-    background-color: #075985;
-    transition: background-color 0.2s;
+    background-color: rgba(3, 105, 161, 0.15);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .todo-item:hover {
-    background-color: #0369a1;
+    background-color: rgba(3, 105, 161, 0.25);
+    border-color: rgba(3, 105, 161, 0.6);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(14, 165, 233, 0.15);
 }
 
 .todo-item.completed {
@@ -279,12 +296,14 @@ h1 {
 .due-date-input {
     flex-shrink: 0;
     padding: 0.75rem;
-    border: 1px solid #0369a1;
+    border: 1px solid rgba(3, 105, 161, 0.5);
     border-radius: 0.375rem;
     font-size: 1rem;
-    background-color: #0369a1;
+    background-color: rgba(3, 105, 161, 0.25);
     color: #e0f2fe;
     width: 200px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
 }
 
 .due-date-input:focus {
@@ -296,24 +315,28 @@ h1 {
 /* Sort button */
 .sort-btn {
     padding: 0.5rem 1rem;
-    background-color: #075985;
+    background-color: rgba(3, 105, 161, 0.2);
     color: var(--color-text);
-    border: 1px solid #0369a1;
+    border: 1px solid rgba(3, 105, 161, 0.4);
     border-radius: 0.375rem;
     font-weight: 500;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: all 0.3s ease;
     font-size: 0.875rem;
+    backdrop-filter: blur(6px);
 }
 
 .sort-btn:hover {
-    background-color: #0369a1;
+    background-color: rgba(3, 105, 161, 0.35);
+    border-color: rgba(3, 105, 161, 0.6);
+    transform: translateY(-1px);
 }
 
 .sort-btn.active {
     background-color: var(--color-primary);
     color: white;
     border-color: var(--color-primary);
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
 }
 
 /* Todo content wrapper for text and due date */
